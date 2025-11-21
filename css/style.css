@@ -1,0 +1,141 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'); */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito';
+}
+
+body{
+    width: 100%;
+    min-height: 100vh;
+}
+
+.container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.container nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    box-shadow: 0 2px 10px 0 #ccc;
+    z-index: 10;
+}
+
+.container nav img{
+    width: 150px;
+    cursor: pointer;
+}
+
+.container nav button{
+    background: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: .3s;
+    border: none;
+    anchor-name: --menu-button;
+}
+
+.container nav i:hover{
+    scale: 1.15;
+}
+
+.container main section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+}
+
+.container main #cart{
+    position: absolute;
+    position-anchor: menu-button;
+    position-area: bottom left;
+    /* top: anchor(bottom);
+    right: anchor(right); */
+    position-try-fallbacks: --below-left;
+    width: min(100%, 20rem);
+    max-height: 100%;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    /* transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease; */
+}
+
+.container main #cart:popover-open{
+    display: grid;
+    /* opacity: 1;
+    transform: translateY(0);
+    visibility: visible; */
+}
+
+#loading{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #008CF6;
+    opacity: 1;
+    visibility: visible;
+    user-select: none;
+    z-index: 20;
+}
+
+#loading.hidden{
+    opacity: 0;
+    visibility: hidden;
+}
+
+#loading span{
+    position: relative;
+    color: transparent;
+    font-size: 3em;
+    font-weight: 800;
+    -webkit-text-stroke: 1px #fff9;
+    animation: animateLetter 2s ease-in-out infinite;
+    animation-delay: calc(.15s * var(--i));
+}
+
+@keyframes animateLetter {
+    0%{ 
+        transform: translateY(0);
+        color: transparent;
+        text-shadow: none;
+    }
+
+    20%{
+        transform: translateY(-60px);
+        color: #fff;
+        text-shadow: 0 0 5px #fff,
+        0 0 25px #fff,
+        0 0 50px #fff;
+    }
+
+    40%, 100%{
+        transform: translateY(0);
+        color: transparent;
+        text-shadow: none;
+    }
+}
